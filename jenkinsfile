@@ -5,8 +5,8 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                url: ''
+                git branch: 'master',
+                url: 'https://github.com/yogeesh77/jenkins-test2.git'
             }
         }
 
