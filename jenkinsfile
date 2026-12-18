@@ -1,20 +1,24 @@
 pipeline {
     agent any
 
-    environment {
-        PYTHON = 'C:\\Users\\hp\\AppData\\Local\\Programs\\Python\\Python315\\python.exe'
-    }
-
     stages {
-        stage('Check Python') {
+
+        stage('Checkout') {
             steps {
-                bat '"%PYTHON%" --version'
+                git branch: 'main',
+                url: 'YOUR_GITHUB_REPOSITORY_URL'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
         stage('Build') {
             steps {
-                bat '"%PYTHON%" app.py'
+                bat 'python app.py'
             }
         }
     }
