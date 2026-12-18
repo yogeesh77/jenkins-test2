@@ -2,23 +2,31 @@ pipeline {
     agent any
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: 'master',
-                url: 'https://github.com/yogeesh77/jenkins-test2.git'
+                    url: 'https://github.com/yogeesh77/jenkins-test2.git'
+            }
+        }
+
+        stage('Check Python') {
+            steps {
+                bat 'whoami'
+                bat 'where python'
+                bat 'python --version'
+                bat 'python -m pip --version'
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                bat '%python% pip install -r requirements.txt'
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
         stage('Build') {
             steps {
-                bat '%python% app.py'
+                bat 'python app.py'
             }
         }
     }
